@@ -1,0 +1,120 @@
+body {
+    /* 1. Fondo con collage de fotos y filtro oscuro */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('foto.jpg'); 
+    
+    /* 2. Tamaño de cada foto en el mosaico */
+    background-size: 250px; 
+
+    /* 3. Repetición para crear el efecto collage */
+    background-repeat: repeat;
+    background-position: center;
+
+    /* 4. Centrado del contenido */
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.San_Valentin {
+    position: relative;
+    width: 90%;
+    max-width: 420px; 
+    background: rgba(253, 245, 230, 0.9); 
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    text-align: center;
+    backdrop-filter: blur(12px);
+    animation: flotar 3s ease-in-out infinite;
+    /* Evita que el contenido se salga si la pantalla es muy pequeña */
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Estilo para el texto principal */
+.San_Valentin p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Título de la carta */
+.San_Valentin h1 {
+    color: #d63384;
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+/* Animación de flotado */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* El contador de tiempo */
+#countdown {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #ff007f;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+/* El corazón central */
+.heart {
+    font-size: 60px;
+    margin: 15px 0;
+    filter: drop-shadow(0 0 10px rgba(214, 51, 132, 0.5));
+}
+
+/* --- ESTILO DEL REPRODUCTOR DE MÚSICA --- */
+audio {
+    height: 40px;
+    border-radius: 20px;
+    background-color: #fdf5e6;
+    outline: none;
+}
+
+/* Ajuste de colores para navegadores Chrome/Safari */
+audio::-webkit-media-controls-enclosure {
+    background-color: #fdf5e6;
+    border-radius: 20px;
+}
+
+/* ==========================================
+   AJUSTES PARA CELULAR (RESPONSIVE)
+   ========================================== */
+@media (max-width: 480px) {
+    .San_Valentin {
+        padding: 20px;    
+        width: 85%;       
+    }
+
+    .San_Valentin h1 {
+        font-size: 1.4rem; 
+    }
+
+    .San_Valentin p {
+        font-size: 0.95rem;   
+    }
+
+    #countdown {
+        font-size: 1.1rem; 
+    }
+
+    body {
+        background-size: 150px; /* Fotos más pequeñas en móvil */
+    }
+
+    .heart {
+        font-size: 45px;
+        margin: 10px 0;
+    }
+}
